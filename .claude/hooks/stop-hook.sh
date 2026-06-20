@@ -8,8 +8,9 @@
 if [ -f "$CLAUDE_PROJECT_DIR/.env" ]; then
     source "$CLAUDE_PROJECT_DIR/.env"
 else
-    echo "오류: .env 파일을 찾을 수 없습니다: $CLAUDE_PROJECT_DIR/.env" >&2
-    exit 1
+    # .env 파일이 없으면 조용히 종료 (Slack 알림 미사용)
+    # 나중에 Slack 연동 시 .env 파일에 SLACK_WEBHOOK_URL 추가
+    exit 0
 fi
 
 # Slack 웹훅 URL 확인
